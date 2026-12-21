@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0c0d13">
+<title>Vanta — Browse beyond limits</title>
+<style>
+:root {
+  color-scheme: dark;
+  --bg:#090d0b; --panel:#111813; --panel2:#151f18; --line:#26372e;
+  --green:#50c982; --green2:#2da765; --text:#e8f2eb; --muted:#91a096;
+  --soft:#b8c7bc; --danger:#f08d8d;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input{font:inherit}
+button{cursor:pointer}
+.app{min-height:100vh;display:grid;grid-template-columns:248px minmax(0,1fr)}
+.sidebar{background:#0d130f;border-right:1px solid var(--line);padding:25px 17px;display:flex;flex-direction:column;gap:34px}
+.brand{display:flex;align-items:center;gap:11px;padding:0 9px}
+.brand-mark{width:39px;height:39px;border-radius:12px;background:linear-gradient(145deg,#1d5235,#10251a);display:grid;place-items:center;border:1px solid #34784d;box-shadow:0 0 24px #50c98218}
+.brand-mark svg{width:25px;height:25px}
+.brand-name{font-size:19px;font-weight:800;letter-spacing:2.5px}
+.brand-sub{font-size:10px;color:#829187;letter-spacing:1.5px;margin-top:-3px}
+.nav-label{color:#68776d;text-transform:uppercase;font-size:10px;font-weight:700;letter-spacing:1.5px;padding:0 12px;margin-bottom:9px}
+.nav{display:grid;gap:5px}
+.nav a{color:#9eaca2;text-decoration:none;padding:10px 12px;border-radius:9px;display:flex;align-items:center;gap:12px;font-size:13px}
+.nav a:hover,.nav a.active{background:#17251b;color:#eaf7ed}
+.nav a.active{box-shadow:inset 2px 0 var(--green)}
+.nav svg{width:17px;height:17px;opacity:.9}
+.sidebar-bottom{margin-top:auto}
+.status{border:1px solid var(--line);background:#111a14;border-radius:12px;padding:13px}
+.status-top{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:650}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 9px #50c982}
+.status p{margin:6px 0 0;color:#829187;font-size:11px}
+main{min-width:0;padding:27px clamp(22px,4vw,58px) 42px;max-width:1500px;width:100%;margin:auto}
+.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:46px}
+.crumb{font-size:12px;color:#829187}.crumb span{color:#dce9df}
+.top-actions{display:flex;align-items:center;gap:10px}
+.icon-btn{height:36px;width:36px;border:1px solid var(--line);border-radius:10px;background:#111813;color:#a9b8ad;display:grid;place-items:center}
+.avatar{height:35px;width:35px;border-radius:50%;background:#203b2a;border:1px solid #3c6749;color:#9ee2b6;display:grid;place-items:center;font-weight:700;font-size:12px}
+.hero{max-width:830px;margin:0 auto 38px;text-align:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;color:#91b99d;background:#122219;border:1px solid #244331;padding:6px 11px;border-radius:30px;font-size:10px;letter-spacing:1.1px;text-transform:uppercase;font-weight:700}
+.hero h1{font-size:clamp(34px,5vw,52px);letter-spacing:-2.3px;line-height:1.08;margin:19px 0 12px;font-weight:730}
+.hero h1 em{font-style:normal;color:var(--green)}
+.hero p{color:var(--muted);margin:0 auto;max-width:510px;font-size:14px}
+.launcher{margin:28px auto 0;max-width:760px;padding:8px;background:#121a15;border:1px solid #2b4132;border-radius:15px;display:flex;align-items:center;gap:10px;box-shadow:0 15px 55px #0006,0 0 35px #50c9820b}
+.url-icon{color:#6eab82;margin-left:8px;display:grid;place-items:center}
+.url-input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--text);padding:11px 2px;font-size:14px}
+.url-input::placeholder{color:#6e7e73}
+.go{border:0;border-radius:10px;background:var(--green);color:#07130b;padding:11px 18px;font-size:12px;font-weight:800;display:flex;align-items:center;gap:8px}
+.go:hover{background:#70db99}
+.helper{font-size:11px;color:#6f7d73;margin-top:10px}
+.notice{display:none;margin:13px auto 0;max-width:760px;text-align:left;background:#241817;border:1px solid #5c3431;color:#f0b0a8;padding:11px 14px;border-radius:9px;font-size:12px}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:0 0 15px}
+.section-head h2{font-size:14px;margin:0;font-weight:700;letter-spacing:.1px}
+.section-head a{font-size:11px;color:#79c994;text-decoration:none}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.card{background:linear-gradient(145deg,#131c16,#101611);border:1px solid var(--line);border-radius:13px;padding:17px;min-height:124px}
+.card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:17px}
+.card-icon{width:33px;height:33px;border-radius:9px;background:#1a2d20;color:#75d394;display:grid;place-items:center}
+.card-icon svg{width:17px;height:17px}
+.tag{font-size:9px;color:#7c9a85;background:#19271d;padding:4px 7px;border-radius:5px;text-transform:uppercase;letter-spacing:.7px}
+.card h3{font-size:12px;margin:0 0 4px}
+.card p{font-size:11px;color:#819086;margin:0}
+.lower{display:grid;grid-template-columns:1.35fr 1fr;gap:15px;margin-top:28px}
+.panel{background:#101712;border:1px solid var(--line);border-radius:13px;padding:18px}
+.panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px}
+.panel-head h2{font-size:13px;margin:0}
+.empty{border:1px dashed #2a3a30;border-radius:9px;padding:23px 15px;text-align:center;color:#7f8e83;font-size:11px}
+.empty svg{width:22px;height:22px;color:#5e9871;margin-bottom:6px}
+.tip{display:flex;gap:11px;align-items:flex-start}
+.tip-icon{width:30px;height:30px;flex:0 0 30px;display:grid;place-items:center;border-radius:8px;background:#1b2c20;color:#69cd8b}
+.tip strong{font-size:11px;display:block;margin-bottom:3px}
+.tip p{font-size:11px;color:#849187;margin:0}
+.footer{border-top:1px solid #1b2820;margin-top:35px;padding-top:17px;display:flex;justify-content:space-between;color:#65746a;font-size:10px}
+.footer a{color:#829589;text-decoration:none;margin-left:15px}
+@media(max-width:850px){.app{grid-template-columns:205px 1fr}.cards{grid-template-columns:1fr 1fr}.lower{grid-template-columns:1fr}}
+@media(max-width:620px){.app{display:block}.sidebar{height:auto;padding:13px 15px;border-right:0;border-bottom:1px solid var(--line);flex-direction:row;align-items:center;justify-content:space-between;gap:10px}.brand{padding:0}.brand-mark{width:34px;height:34px}.nav-label,.nav,.sidebar-bottom{display:none}main{padding:21px 16px 30px}.topbar{margin-bottom:34px}.hero h1{letter-spacing:-1.5px}.launcher{gap:6px}.go{padding:11px 12px}.cards{grid-template-columns:1fr}.card{min-height:105px}.footer{gap:10px;flex-wrap:wrap}.footer a{margin:0 0 0 10px}}
+
+/* Soft Multicolor theme: muted lavender, teal, rose, blue and sage */
+:root {
+  --bg:#0c0d13; --panel:#14151e; --panel2:#191b26; --line:#30313f;
+  --green:#b6a4ef; --green2:#9885d8; --text:#eeeef5; --muted:#a0a0b2;
+  --soft:#c8c7d5; --danger:#e59aaa;
+  --lavender:#b6a4ef; --teal:#83c9c0; --rose:#d99bb8; --blue:#91bce8; --sage:#91c9a6;
+}
+body{background:radial-gradient(ellipse at 76% 4%,#29213b38,transparent 34%),var(--bg)}
+.sidebar{background:#101119;border-color:var(--line)}
+.brand-mark{background:linear-gradient(145deg,#3b315b,#1b2930);border-color:#65558b;box-shadow:0 0 24px #b6a4ef18}
+.brand-mark svg path:first-child{fill:#c3b3fa}
+.brand-mark svg path:last-child{stroke:#e2d9ff}
+.nav-label{color:#858397}
+.nav a:hover,.nav a.active{background:#242235;color:#f0edf9}
+.nav a.active{box-shadow:inset 2px 0 var(--lavender)}
+.status{background:#171923;border-color:var(--line)}
+.status-top .dot,.eyebrow .dot{background:var(--sage);box-shadow:0 0 9px #91c9a6}
+.eyebrow{color:#c5b8ed;background:#211e30;border-color:#423957}
+.hero h1 em{color:var(--lavender)}
+.launcher{background:#171923;border-color:#454052;box-shadow:0 15px 55px #0006,0 0 35px #b6a4ef0b}
+.url-icon{color:var(--teal)}
+.go{background:var(--lavender);color:#171322}
+.go:hover{background:#c9bbf7}
+.section-head a{color:var(--teal)}
+.card{background:linear-gradient(145deg,#191a25,#13151d);border-color:var(--line)}
+.card:nth-child(1) .card-icon{background:#29233c;color:var(--lavender)}
+.card:nth-child(2) .card-icon{background:#1d3030;color:var(--teal)}
+.card:nth-child(3) .card-icon{background:#302331;color:var(--rose)}
+.card:nth-child(1) .tag{color:#c5b8ed;background:#28233a}
+.card:nth-child(2) .tag{color:#9ddbd2;background:#1e3030}
+.card:nth-child(3) .tag{color:#e2abc4;background:#302331}
+.panel{background:#14161f;border-color:var(--line)}
+.empty{border-color:#373747}
+.empty svg{color:var(--blue)}
+.tip-icon{background:#29233c;color:var(--lavender)}
+.footer{border-color:#282936;color:#858599}
+.footer a{color:#aaa4c3}
+.icon-btn{background:#171923;border-color:var(--line);color:#b9b5ca}
+.avatar{background:#29233c;border-color:#55466f;color:#d5c9ff}
+
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark" aria-label="Vanta logo">
+        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M5 7.5 13.3 24h5.4L27 7.5h-6.1L16 18.1 11.1 7.5H5Z" fill="#65D991"/><path d="M20.5 7.5h6.2" stroke="#B5F2C9" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </div>
+      <div><div class="brand-name">VANTA</div><div class="brand-sub">BROWSE DIFFERENT</div></div>
+    </div>
+    <div>
+      <div class="nav-label">Workspace</div>
+      <nav class="nav">
+        <a class="active" href="#" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>Dashboard</a>
+        <a href="#browse"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="7.5"/><path d="m16.5 16.5 4 4"/></svg>Browse</a>
+        <a href="#recent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>Recent activity</a>
+      </nav>
+    </div>
+    <div>
+      <div class="nav-label">Preferences</div>
+      <nav class="nav">
+        <a href="#settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.1.9-1.1 1.9-1.4-.5a8 8 0 0 1-1.5.9l-.3 1.5h-2.2l-.3-1.5a8 8 0 0 1-1.6-.9l-1.4.5-1.1-1.9 1.1-.9a7 7 0 0 1 0-1.8l-1.1-.9 1.1-1.9 1.4.5a8 8 0 0 1 1.6-.9l.3-1.5h2.2l.3 1.5a8 8 0 0 1 1.5.9l1.4-.5 1.1 1.9-1.1.9a7 7 0 0 1 0 1.8Z" transform="translate(-1 -1)"/></svg>Settings</a>
+        <a href="#privacy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>Privacy &amp; safety</a>
+      </nav>
+    </div>
+    <div class="sidebar-bottom">
+      <div class="status"><div class="status-top"><span class="dot"></span> Vanta interface ready</div><p>Proxy service not connected</p></div>
+    </div>
+  </aside>
+  <main>
+    <header class="topbar">
+      <div class="crumb">Workspace <span>/ Dashboard</span></div>
+      <div class="top-actions"><button class="icon-btn" aria-label="Notifications"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></button><div class="avatar">V</div></div>
+    </header>
+    <section class="hero" id="browse">
+      <div class="eyebrow"><span class="dot"></span> A clearer way to browse</div>
+      <h1>Welcome to <em>Vanta.</em></h1>
+      <p>Your browsing workspace, thoughtfully simplified. Enter a web address to get started.</p>
+      <form class="launcher" id="launch-form">
+        <span class="url-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
+        <input class="url-input" id="url" type="text" placeholder="Enter a URL, e.g. https://example.com" autocomplete="url" aria-label="Website URL">
+        <button class="go" type="submit">Launch <span aria-hidden="true">↗</span></button>
+      </form>
+      <div class="helper">Enter a complete website address, including https://</div>
+      <div class="notice" id="notice" role="status">The Vanta proxy backend is not connected yet. This is the frontend design preview.</div>
+    </section>
+    <section>
+      <div class="section-head"><h2>Your workspace</h2><a href="#settings">Customize workspace ↗</a></div>
+      <div class="cards">
+        <article class="card"><div class="card-top"><div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div><span class="tag">Ready</span></div><h3>Quick browse</h3><p>Start a browsing session from the URL bar.</p></article>
+        <article class="card"><div class="card-top"><div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3 20 6v5c0 5-3.4 8.2-8 10-4.6-1.8-8-5-8-10V6l8-3Z"/><path d="m9 12 2 2 4-4"/></svg></div><span class="tag">Planned</span></div><h3>Privacy controls</h3><p>Clear session data and review privacy settings.</p></article>
+        <article class="card"><div class="card-top"><div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 5h16v12H4zM8 21h8m-4-4v4"/></svg></div><span class="tag">Planned</span></div><h3>Responsive workspace</h3><p>A consistent experience across desktop and mobile.</p></article>
+      </div>
+    </section>
+    <section class="lower" id="recent">
+      <div class="panel"><div class="panel-head"><h2>Recent activity</h2><span class="tag">Private by design</span></div><div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg><div>No recent activity</div><div style="margin-top:4px;color:#65746a">Your browsing history will appear here if history is enabled.</div></div></div>
+      <div class="panel" id="privacy"><div class="panel-head"><h2>Good to know</h2><span class="tag">Vanta tip</span></div><div class="tip"><div class="tip-icon">✦</div><div><strong>Privacy starts with transparency.</strong><p>Before launch, Vanta will clearly explain what the proxy server can see and what session data it stores.</p></div></div></div>
+    </section>
+    <footer class="footer"><span>© 2026 Vanta. Built for a better browsing experience.</span><span><a href="#privacy">Privacy</a><a href="#settings">Settings</a><a href="#support">Support</a></span></footer>
+  </main>
+</div>
+<script>
+document.getElementById('launch-form').addEventListener('submit', function (event) {
+  event.preventDefault();
+  const input = document.getElementById('url');
+  const notice = document.getElementById('notice');
+  let value = input.value.trim();
+  if (!value) { input.focus(); notice.textContent = 'Enter a website address to continue.'; notice.style.display = 'block'; return; }
+  if (!/^https?:\\/\\//i.test(value)) value = 'https://' + value;
+  try { const parsed = new URL(value); if (!['http:','https:'].includes(parsed.protocol)) throw new Error(); }
+  catch { notice.textContent = 'That address does not look valid. Try a full website URL.'; notice.style.display = 'block'; return; }
+  notice.textContent = 'The Vanta proxy backend is not connected yet. This is the frontend design preview.';
+  notice.style.display = 'block';
+});
+</script>
+</body>
+</html>
